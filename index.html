@@ -1299,8 +1299,8 @@ window.__runIntro = () => {
   let W = 0, H = 0, d = 1;
   const size = () => { d = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = Math.round(W * d); cv.height = Math.round(H * d); };
   size(); addEventListener('resize', size);
-  const ST = PETALS.map(p => ({a0: p.a - Math.PI * (2.4 + Math.random() * 1.8), r0: 2.4 + Math.random() * 2.4, rot0: Math.random() * 6.283, dl: 200 + p.t * 1100 + Math.random() * 450}));
-  const ease = x => 1 - Math.pow(1 - x, 3), easeIn = x => x * x * x, DUR = 1800;
+  const ST = PETALS.map(p => ({a0: p.a - Math.PI * (.45 + Math.random() * .4), r0: 2.2 + Math.random() * 1.8, rot0: p.a + (Math.random() - .5) * Math.PI, dl: 200 + p.t * 1100 + Math.random() * 450}));
+  const ease = x => 1 - Math.pow(1 - x, 3), easeIn = x => x * x * x, DUR = 2100;
   const t0 = performance.now(); let diveAt = 4700, diving = false;
   const frame = now => {
     if (finished) return;
