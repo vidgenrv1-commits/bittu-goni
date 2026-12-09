@@ -297,6 +297,18 @@ html.gated .intro-ov{animation:none}
   .cover .tag{margin-top:4px;font-size:18px}
 }
 @media(max-width:760px) and (max-height:720px){.scn .ds{display:none}}
+@media(max-width:760px){
+  .scn{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;align-content:stretch;align-items:stretch;padding:80px max(20px,5.5vw) 20px;gap:0}
+  .scn .sl{text-align:center}
+  .scn .lab{justify-content:center;margin-bottom:8px}
+  .scn h2 em{margin-top:.04em}
+  .scn .ds{display:none}
+  .scn .tg{margin-top:4px;font-size:15px}
+  .scn .cal{margin-top:6px}
+  .scn .sp{display:block;min-height:0}
+  .scn .sr2{margin-top:0;text-align:left}
+  .sc-count{display:none}
+}
 
 /* venue */
 .venue{background:var(--pink)}
@@ -887,10 +899,18 @@ $('#evChecks').innerHTML = EV.map(e => `<label><input type="checkbox" name="ev" 
   const arts = $$('#scText .scn'), fin = $('#finale'), scNum = $('#scNum'), scName = $('#scName');
 
   let W = 0, H = 0, D = 1, mob = false;
-  const geom = () => mob ? {cx: W / 2, cy: H * .245, hb: Math.min(H * .34, W * .9)} : {cx: W * .53, cy: H * .54, hb: Math.min(H * .76, W * .34)};
+  let gP = 0, spR = [];
+  const PH = matchMedia('(max-width:760px)');
+  /* on phones the bouquet sits in the empty middle row of whichever ceremony is showing */
+  const measureSp = () => { if (!PH.matches) { spR = []; return; } const s = stage.getBoundingClientRect(); spR = arts.map(a => { const r = a.querySelector('.sp').getBoundingClientRect(); return {cy: r.top - s.top + r.height / 2, h: r.height}; }); };
+  const geom = (P = gP) => {
+    gP = P;
+    if (mob && spR.length) { const f = Math.max(0, Math.min(spR.length - 1, P)), i0 = Math.floor(f), i1 = Math.min(spR.length - 1, i0 + 1), t = f - i0, a = spR[i0], b = spR[i1]; const cy = a.cy + (b.cy - a.cy) * t, h = a.h + (b.h - a.h) * t; return {cx: W / 2, cy: cy + h * .04, hb: Math.max(150, Math.min(h * 1.02, W * .86))}; }
+    return mob ? {cx: W / 2, cy: H * .245, hb: Math.min(H * .34, W * .9)} : {cx: W * .53, cy: H * .54, hb: Math.min(H * .76, W * .34)};
+  };
   const MQ = matchMedia('(max-width:760px),(orientation:portrait) and (max-width:1180px)');
-  const size = () => { D = Math.min(2, devicePixelRatio || 1); W = stage.clientWidth; H = stage.clientHeight; mob = MQ.matches; cv.width = Math.round(W * D); cv.height = Math.round(H * D); };
-  size(); addEventListener('resize', size);
+  const size = () => { D = Math.min(2, devicePixelRatio || 1); W = stage.clientWidth; H = stage.clientHeight; mob = MQ.matches; cv.width = Math.round(W * D); cv.height = Math.round(H * D); measureSp(); };
+  size(); addEventListener('resize', size); if (document.fonts) document.fonts.ready.then(measureSp);
 
   /* a hand-tied bouquet: cream paper, leaves, ranunculus, a kumkum bow */
   const makeBouquet = e => {
@@ -1087,7 +1107,7 @@ $('#evChecks').innerHTML = EV.map(e => `<label><input type="checkbox" name="ev" 
     raf = 0; if (!vis) return;
     const target = progress();
     pS = (pS === null || reduce) ? target : pS + (target - pS) * .14;
-    const time = now / 1000, P = Math.max(-1, Math.min(N + 1, pS)), G = geom();
+    const time = now / 1000, P = Math.max(-1, Math.min(N + 1, pS)), G = geom(P);
     const i = Math.max(0, Math.min(N - 1, Math.floor(P))), t = P - i;
     stage.style.backgroundColor = P >= N ? FIN_BG : lerpC(EV[i].bg, i < N - 1 ? EV[i + 1].bg : FIN_BG, sstep(.74, 1, t));
     stage.classList.toggle('dk', P < N && !!EV[i].dark && t < .9);
