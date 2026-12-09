@@ -144,7 +144,7 @@ footer .bp{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 .intro-ov.done{opacity:0;pointer-events:none}
 @keyframes introFail{to{opacity:0;visibility:hidden}}
 html.gated .intro-ov{animation:none}
-.gate{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:24px;text-align:center;background:radial-gradient(70% 60% at 50% 42%,#F8F5F0 0%,#EEE8DF 55%,#E2D9CC 100%);cursor:pointer;transition:opacity .8s ease,visibility 0s .8s}
+.gate{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:24px;text-align:center;background:radial-gradient(70% 60% at 50% 42%,#F8F5F0 0%,#EEE8DF 55%,#E2D9CC 100%);transition:opacity .8s ease,visibility 0s .8s}
 .gate.gone{opacity:0;visibility:hidden;pointer-events:none}
 .gate-in{display:flex;flex-direction:column;align-items:center;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .gate.gone .gate-in{transform:scale(1.04)}
@@ -1362,7 +1362,7 @@ window.__runIntro = () => {
     if (window.__askSide) window.__askSide(start); else start();
     setTimeout(() => gate.remove(), 900);
   };
-  gate.addEventListener('click', go);
+  document.getElementById('gateBtn').addEventListener('click', go);
   setTimeout(() => { const b = document.getElementById('gateBtn'); if (b && !opened) b.focus({preventScroll: true}); }, 300);
 })();
 
