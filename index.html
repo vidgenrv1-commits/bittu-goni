@@ -697,13 +697,13 @@ const hexRGB = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const mixC = (h, k) => 'rgb(' + hexRGB(h).map(v => Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k)).join(',') + ')';
 const PETALS = (() => { const N = 130, P = []; for (let i = 0; i < N; i++) { const t = i / (N - 1); P.push({ t, a: i * 2.399963, r: Math.sqrt(t) * .86, w: .19 + .2 * t }); } return P; })();
 const petal = (g, x, y, rot, w, col, t, alpha, el = 1) => {
-  const l = w * .95 * el, w0 = w; w = w * (el > 1 ? .8 : 1);
+  const l = w * .95 * el, w0 = w; w = w * (el > 1 ? .92 : 1);
   g.save(); g.translate(x, y); g.rotate(rot); g.translate((l - w0 * .95) * .5, 0); g.globalAlpha = alpha;
   const gr = g.createLinearGradient(-l * .5, 0, l * .6, 0);
   gr.addColorStop(0, mixC(col, -.34 + .16 * t)); gr.addColorStop(.62, col); gr.addColorStop(1, mixC(col, .42));
   g.fillStyle = gr; g.beginPath(); g.moveTo(-l * .5, 0);
-  g.bezierCurveTo(-l * .5, -w * .62, l * .58, -w * .78, l * .58, 0);
-  g.bezierCurveTo(l * .58, w * .78, -l * .5, w * .62, -l * .5, 0);
+  if (el > 1) { g.bezierCurveTo(-l * .22, -w * .78, l * .2, -w * .78, l * .58, 0); g.bezierCurveTo(l * .2, w * .78, -l * .22, w * .78, -l * .5, 0); }
+  else { g.bezierCurveTo(-l * .5, -w * .62, l * .58, -w * .78, l * .58, 0); g.bezierCurveTo(l * .58, w * .78, -l * .5, w * .62, -l * .5, 0); }
   g.fill(); g.strokeStyle = 'rgba(255,238,228,.22)'; g.lineWidth = Math.max(.6, w * .014); g.stroke();
   g.restore();
 };
