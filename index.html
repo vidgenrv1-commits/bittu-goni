@@ -990,8 +990,8 @@ $('#evChecks').innerHTML = EV.map(e => `<label><input type="checkbox" name="ev" 
     g.globalAlpha = 1;
   };
   /* the ribbon's colours: crimson satin on light ceremonies, gold satin on dark ones; its reverse face is a shade deeper */
-  const ribCol = e => e.dark ? e.rib : '#A3182B';
-  const backFace = e => mixC(ribCol(e), -.3);
+  const ribCol = e => e.dark ? '#E6D2B0' : '#E0182D';
+  const backFace = e => mixC(ribCol(e), -.22);
   /* a thin satin ribbon thrown around the bouquet: it curls into a loop, passes behind the flowers, wraps the front and trails off in waves, twisting all the way */
   const RIB = [
     [.50, -.50, 1], [.60, -.42, 1], [.66, -.30, 1], [.60, -.20, 1], [.49, -.22, 1], [.47, -.33, 1], [.55, -.38, 1], [.62, -.30, 1],
