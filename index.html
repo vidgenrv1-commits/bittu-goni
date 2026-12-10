@@ -747,7 +747,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:45;bac
 <script>
 {
 /* ---------- config ---------- */
-const RSVP_AUTOKEY = '';                         // CallMeBot API key for RSVP_WHATSAPP: when set, RSVPs reach WhatsApp by themselves, no app opens
+const RSVP_EMAIL = 'ujjwals9672499695@gmail.com';                          // RSVPs are emailed here (FormSubmit); after activation, the private FormSubmit code can stand in for the address
 const RSVP_WHATSAPP = '919672499695';                      // family coordinator's number: digits only with country code, e.g. 919876543210
 const WEDDING_UTC = Date.UTC(2027, 1, 27, 12, 45); // 27 Feb 2027, 6:15 pm IST, the varmala and phere
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1414,7 +1414,7 @@ const showDone = (r, how = 'opened') => {
   $('#doneTitle').textContent = r.att === 'yes' ? 'Dhanyavaad' : 'Shukriya';
   const fn = r.name.split(' ')[0], yes = r.att === 'yes';
   $('#doneText').textContent = (yes ? `We can't wait to celebrate with you, ${fn}. ` : `Your blessings mean the world, ${fn}. `) + {
-    sent: yes ? 'Your RSVP has reached the family on WhatsApp.' : 'They have reached the family on WhatsApp.',
+    sent: yes ? 'Your RSVP has reached the family.' : 'They have reached the family.',
     failed: 'It could not be sent just now, so please send it on WhatsApp below.',
     opened: yes ? 'Your RSVP is open in WhatsApp, addressed to the family.' : 'They are open in WhatsApp, addressed to the family.'}[how];
   $('#waLink').hidden = how === 'sent';
@@ -1431,11 +1431,16 @@ $('#form').addEventListener('submit', e => {
   $('#err').textContent = '';
   try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (err) {}
   const finish = how => { showDone(r, how); const bx = $('#done').getBoundingClientRect(); burst(bx.left + bx.width / 2, bx.top + 60, 110); };
-  /* with a key, the RSVP is delivered to the family's WhatsApp in the background: nothing opens */
-  if (RSVP_AUTOKEY) {
+  /* the RSVP is emailed to the family in the background: nothing opens */
+  if (RSVP_EMAIL) {
     const sub = $('#form button[type=submit]'); sub.disabled = true; sub.textContent = 'Sending...';
-    fetch(`https://api.callmebot.com/whatsapp.php?phone=%2B${RSVP_WHATSAPP}&text=${encodeURIComponent(text(r))}&apikey=${encodeURIComponent(RSVP_AUTOKEY)}`, {mode: 'no-cors', keepalive: true})
-      .then(() => finish('sent'), () => finish('failed'))
+    const yes = r.att === 'yes', side = r.side === 'Ladkewale' ? 'Team Groom (Ladkewale)' : r.side === 'Ladkiwale' ? 'Team Bride (Ladkiwale)' : r.side;
+    const body = {_subject: `New RSVP: ${r.name}` + (yes ? ` (${r.guests} guest${r.guests > 1 ? 's' : ''}, ${r.side})` : ` (not coming, ${r.side})`), _template: 'table', _captcha: 'false',
+      Name: r.name, Phone: r.phone || 'not given', Side: side, Attending: yes ? `Yes, ${r.guests} guest${r.guests > 1 ? 's' : ''}` : 'No, sending blessings'};
+    if (yes) { body.Ceremonies = r.events.join(', ') || 'none selected'; body.Arriving = r.arr; }
+    body.Blessing = r.msg || '-';
+    fetch(`https://formsubmit.co/ajax/${RSVP_EMAIL}`, {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(body)})
+      .then(res => res.json()).then(j => finish(String(j.success) === 'true' ? 'sent' : 'failed'), () => finish('failed'))
       .finally(() => { sub.disabled = false; sub.textContent = 'Send my RSVP'; });
     return;
   }
@@ -1444,7 +1449,7 @@ $('#form').addEventListener('submit', e => {
   const wa = $('#waLink').href, w = window.open(wa, '_blank');
   if (w) { try { w.opener = null; } catch (er) {} } else location.href = wa;
 });
-if (RSVP_AUTOKEY) $('#form button[type=submit]').textContent = 'Send my RSVP';
+if (RSVP_EMAIL) $('#form button[type=submit]').textContent = 'Send my RSVP';
 $('#editRsvp').onclick = () => { $('#done').classList.remove('on'); $('#form').style.display = ''; };
 try { const saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved && saved.name) { fill(saved); const n = $('#savedNote'); n.hidden = false; n.textContent = `Welcome back, ${saved.name.split(' ')[0]}. Your last reply is filled in.`; } } catch (e) {}
 
