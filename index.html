@@ -458,7 +458,8 @@ textarea{min-height:84px;resize:vertical}
 .done p{color:var(--ink2);margin-top:6px}
 .sum{white-space:pre-wrap;text-align:left;font-size:14px;background:var(--pink2);padding:18px 20px;margin:22px 0;color:var(--ink)}
 .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-#waLink[hidden]{display:none}
+#waLink[hidden],#mailRsvp[hidden]{display:none}
+#mailRsvp:disabled{opacity:.75;cursor:default}
 @media(max-width:900px){.rs-g{grid-template-columns:1fr}.rs-side canvas{display:none}}
 @media(max-width:560px){.f2{grid-template-columns:1fr}}
 
@@ -712,7 +713,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:45;bac
       <h3 id="doneTitle">Dhanyavaad</h3>
       <p id="doneText">One last step: send it to the family.</p>
       <div class="sum" id="sum"></div>
-      <div class="acts"><a class="btn red" id="waLink" href="#" target="_blank" rel="noopener">Open WhatsApp again</a><button class="btn" type="button" id="copyRsvp">Copy my RSVP</button><button class="btn" type="button" id="editRsvp">Edit</button></div>
+      <div class="acts"><a class="btn red" id="waLink" href="#" target="_blank" rel="noopener">Open WhatsApp again</a><button class="btn" type="button" id="mailRsvp">Send by email instead</button><button class="btn" type="button" id="editRsvp">Edit</button></div>
     </div>
   </div>
 </div></section>
@@ -1414,14 +1415,33 @@ const showDone = (r, how = 'opened') => {
   $('#doneTitle').textContent = r.att === 'yes' ? 'Dhanyavaad' : 'Shukriya';
   const fn = r.name.split(' ')[0], yes = r.att === 'yes';
   $('#doneText').textContent = (yes ? `We can't wait to celebrate with you, ${fn}. ` : `Your blessings mean the world, ${fn}. `) + {
-    sent: yes ? 'Your RSVP has reached the family.' : 'They have reached the family.',
-    failed: 'It could not be sent just now, so please send it on WhatsApp below.',
-    opened: yes ? 'Your RSVP is open in WhatsApp, addressed to the family.' : 'They are open in WhatsApp, addressed to the family.'}[how];
-  $('#waLink').hidden = how === 'sent';
-  $('#waLink').textContent = how === 'opened' ? 'Open WhatsApp again' : 'Send on WhatsApp';
+    opened: (yes ? 'Your RSVP is open in WhatsApp, addressed to the family.' : 'They are open in WhatsApp, addressed to the family.') + ' Rather not use WhatsApp? Send it by email instead.',
+    mailed: yes ? 'Your RSVP has reached the family by email.' : 'They have reached the family by email.',
+    mailfail: 'The email could not be sent just now. Please try again, or send it on WhatsApp.'}[how];
   const t = text(r); $('#sum').textContent = t;
+  $('#waLink').textContent = how === 'opened' ? 'Open WhatsApp again' : 'Send on WhatsApp';
   $('#waLink').href = `https://api.whatsapp.com/send?phone=${RSVP_WHATSAPP}&text=${encodeURIComponent(t)}`;
-  $('#copyRsvp').onclick = async () => { try { await navigator.clipboard.writeText(t); toast('RSVP copied'); } catch (e) { toast('Copy is not available here'); } };
+  const em = $('#mailRsvp');
+  em.hidden = !RSVP_EMAIL;
+  em.disabled = how === 'mailed';
+  em.textContent = how === 'mailed' ? 'Sent by email ✓' : how === 'mailfail' ? 'Try email again' : 'Send by email instead';
+  em.onclick = () => mailRsvp(r);
+};
+/* email the RSVP to the family (FormSubmit). The service can be slow, so the guest is thanked after a few seconds
+   while the email finishes quietly; if it then fails, the card says so and offers to try again */
+const mailRsvp = r => {
+  const em = $('#mailRsvp'); em.disabled = true; em.textContent = 'Sending...';
+  const yes = r.att === 'yes', side = r.side === 'Ladkewale' ? 'Team Groom (Ladkewale)' : r.side === 'Ladkiwale' ? 'Team Bride (Ladkiwale)' : r.side;
+  const body = {_subject: `New RSVP: ${r.name}` + (yes ? ` (${r.guests} guest${r.guests > 1 ? 's' : ''}, ${r.side})` : ` (not coming, ${r.side})`), _template: 'table', _captcha: 'false',
+    Name: r.name, Phone: r.phone || 'not given', Side: side, Attending: yes ? `Yes, ${r.guests} guest${r.guests > 1 ? 's' : ''}` : 'No, sending blessings'};
+  if (yes) { body.Ceremonies = r.events.join(', ') || 'none selected'; body.Arriving = r.arr; }
+  body.Blessing = r.msg || '-';
+  let shown = '';
+  const show = how => { if (shown === how) return; shown = how; showDone(r, how); if (how === 'mailed') toast('RSVP sent by email'); };
+  const early = setTimeout(() => show('mailed'), 5000);
+  fetch(`https://formsubmit.co/ajax/${RSVP_EMAIL}`, {method: 'POST', keepalive: true, headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(body)})
+    .then(res => res.json()).then(j => String(j.success) === 'true', () => false)
+    .then(ok => { clearTimeout(early); show(ok ? 'mailed' : 'mailfail'); });
 };
 $('#form').addEventListener('submit', e => {
   e.preventDefault();
@@ -1430,26 +1450,11 @@ $('#form').addEventListener('submit', e => {
   if (r.att === 'yes' && !r.events.length) { $('#err').textContent = 'Please pick at least one ceremony.'; return; }
   $('#err').textContent = '';
   try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (err) {}
-  const finish = how => { showDone(r, how); const bx = $('#done').getBoundingClientRect(); burst(bx.left + bx.width / 2, bx.top + 60, 110); };
-  /* the RSVP is emailed to the family in the background: nothing opens */
-  if (RSVP_EMAIL) {
-    const sub = $('#form button[type=submit]'); sub.disabled = true; sub.textContent = 'Sending...';
-    const yes = r.att === 'yes', side = r.side === 'Ladkewale' ? 'Team Groom (Ladkewale)' : r.side === 'Ladkiwale' ? 'Team Bride (Ladkiwale)' : r.side;
-    const body = {_subject: `New RSVP: ${r.name}` + (yes ? ` (${r.guests} guest${r.guests > 1 ? 's' : ''}, ${r.side})` : ` (not coming, ${r.side})`), _template: 'table', _captcha: 'false',
-      Name: r.name, Phone: r.phone || 'not given', Side: side, Attending: yes ? `Yes, ${r.guests} guest${r.guests > 1 ? 's' : ''}` : 'No, sending blessings'};
-    if (yes) { body.Ceremonies = r.events.join(', ') || 'none selected'; body.Arriving = r.arr; }
-    body.Blessing = r.msg || '-';
-    fetch(`https://formsubmit.co/ajax/${RSVP_EMAIL}`, {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(body)})
-      .then(res => res.json()).then(j => finish(String(j.success) === 'true' ? 'sent' : 'failed'), () => finish('failed'))
-      .finally(() => { sub.disabled = false; sub.textContent = 'Send my RSVP'; });
-    return;
-  }
-  finish('opened');
-  /* no key: straight to WhatsApp, to the family's number, with the RSVP already typed */
+  showDone(r, 'opened'); const bx = $('#done').getBoundingClientRect(); burst(bx.left + bx.width / 2, bx.top + 60, 110);
+  /* straight to WhatsApp, to the family's number, with the RSVP already typed */
   const wa = $('#waLink').href, w = window.open(wa, '_blank');
   if (w) { try { w.opener = null; } catch (er) {} } else location.href = wa;
 });
-if (RSVP_EMAIL) $('#form button[type=submit]').textContent = 'Send my RSVP';
 $('#editRsvp').onclick = () => { $('#done').classList.remove('on'); $('#form').style.display = ''; };
 try { const saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved && saved.name) { fill(saved); const n = $('#savedNote'); n.hidden = false; n.textContent = `Welcome back, ${saved.name.split(' ')[0]}. Your last reply is filled in.`; } } catch (e) {}
 
