@@ -458,6 +458,7 @@ textarea{min-height:84px;resize:vertical}
 .done p{color:var(--ink2);margin-top:6px}
 .sum{white-space:pre-wrap;text-align:left;font-size:14px;background:var(--pink2);padding:18px 20px;margin:22px 0;color:var(--ink)}
 .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#waLink[hidden]{display:none}
 @media(max-width:900px){.rs-g{grid-template-columns:1fr}.rs-side canvas{display:none}}
 @media(max-width:560px){.f2{grid-template-columns:1fr}}
 
@@ -746,6 +747,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:45;bac
 <script>
 {
 /* ---------- config ---------- */
+const RSVP_AUTOKEY = '';                         // CallMeBot API key for RSVP_WHATSAPP: when set, RSVPs reach WhatsApp by themselves, no app opens
 const RSVP_WHATSAPP = '919672499695';                      // family coordinator's number: digits only with country code, e.g. 919876543210
 const WEDDING_UTC = Date.UTC(2027, 1, 27, 12, 45); // 27 Feb 2027, 6:15 pm IST, the varmala and phere
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1407,10 +1409,16 @@ const fill = r => { $('#fName').value = r.name || ''; $('#fPhone').value = r.pho
 const text = r => r.att === 'yes'
   ? `RSVP, Ujjwal weds Kavita 🌸\nName: ${r.name}${r.phone ? `\nPhone: ${r.phone}` : ''}\nAttending: Yes, ${r.guests} guest${r.guests > 1 ? 's' : ''} (${r.side})\nCeremonies: ${r.events.join(', ') || 'none selected'}\nArriving: ${r.arr}${r.msg ? `\nBlessing: ${r.msg}` : ''}`
   : `RSVP, Ujjwal weds Kavita 🌸\nName: ${r.name} (${r.side})\nSending blessings from afar.${r.msg ? `\nBlessing: ${r.msg}` : ''}`;
-const showDone = r => {
+const showDone = (r, how = 'opened') => {
   $('#form').style.display = 'none'; $('#done').classList.add('on');
   $('#doneTitle').textContent = r.att === 'yes' ? 'Dhanyavaad' : 'Shukriya';
-  $('#doneText').textContent = r.att === 'yes' ? `We can't wait to celebrate with you, ${r.name.split(' ')[0]}. Your RSVP is open in WhatsApp, addressed to the family.` : `Your blessings mean the world, ${r.name.split(' ')[0]}. They are open in WhatsApp, addressed to the family.`;
+  const fn = r.name.split(' ')[0], yes = r.att === 'yes';
+  $('#doneText').textContent = (yes ? `We can't wait to celebrate with you, ${fn}. ` : `Your blessings mean the world, ${fn}. `) + {
+    sent: yes ? 'Your RSVP has reached the family on WhatsApp.' : 'They have reached the family on WhatsApp.',
+    failed: 'It could not be sent just now, so please send it on WhatsApp below.',
+    opened: yes ? 'Your RSVP is open in WhatsApp, addressed to the family.' : 'They are open in WhatsApp, addressed to the family.'}[how];
+  $('#waLink').hidden = how === 'sent';
+  $('#waLink').textContent = how === 'opened' ? 'Open WhatsApp again' : 'Send on WhatsApp';
   const t = text(r); $('#sum').textContent = t;
   $('#waLink').href = `https://api.whatsapp.com/send?phone=${RSVP_WHATSAPP}&text=${encodeURIComponent(t)}`;
   $('#copyRsvp').onclick = async () => { try { await navigator.clipboard.writeText(t); toast('RSVP copied'); } catch (e) { toast('Copy is not available here'); } };
@@ -1422,11 +1430,21 @@ $('#form').addEventListener('submit', e => {
   if (r.att === 'yes' && !r.events.length) { $('#err').textContent = 'Please pick at least one ceremony.'; return; }
   $('#err').textContent = '';
   try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (err) {}
-  showDone(r); const bx = $('#done').getBoundingClientRect(); burst(bx.left + bx.width / 2, bx.top + 60, 110);
-  /* straight to WhatsApp, to the family's number, with the RSVP already typed */
+  const finish = how => { showDone(r, how); const bx = $('#done').getBoundingClientRect(); burst(bx.left + bx.width / 2, bx.top + 60, 110); };
+  /* with a key, the RSVP is delivered to the family's WhatsApp in the background: nothing opens */
+  if (RSVP_AUTOKEY) {
+    const sub = $('#form button[type=submit]'); sub.disabled = true; sub.textContent = 'Sending...';
+    fetch(`https://api.callmebot.com/whatsapp.php?phone=%2B${RSVP_WHATSAPP}&text=${encodeURIComponent(text(r))}&apikey=${encodeURIComponent(RSVP_AUTOKEY)}`, {mode: 'no-cors', keepalive: true})
+      .then(() => finish('sent'), () => finish('failed'))
+      .finally(() => { sub.disabled = false; sub.textContent = 'Send my RSVP'; });
+    return;
+  }
+  finish('opened');
+  /* no key: straight to WhatsApp, to the family's number, with the RSVP already typed */
   const wa = $('#waLink').href, w = window.open(wa, '_blank');
   if (w) { try { w.opener = null; } catch (er) {} } else location.href = wa;
 });
+if (RSVP_AUTOKEY) $('#form button[type=submit]').textContent = 'Send my RSVP';
 $('#editRsvp').onclick = () => { $('#done').classList.remove('on'); $('#form').style.display = ''; };
 try { const saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved && saved.name) { fill(saved); const n = $('#savedNote'); n.hidden = false; n.textContent = `Welcome back, ${saved.name.split(' ')[0]}. Your last reply is filled in.`; } } catch (e) {}
 
