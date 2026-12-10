@@ -704,14 +704,14 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:45;bac
       <div id="arrWrap"><label class="l" for="fArr">Arriving on</label><select id="fArr"><option>Already in Jaipur or Neem ka Thana</option><option>Wednesday 17 February</option><option>Tuesday 23 February</option><option>Wednesday 24 February</option><option selected>Thursday 25 February</option><option>Friday 26 February</option><option>Saturday 27 February, straight to Neem ka Thana</option></select></div>
       <div><label class="l" for="fMsg">A blessing, or a sangeet song request</label><textarea id="fMsg" placeholder="Write a few words for the bride and groom"></textarea></div>
       <p class="err" id="err" role="alert"></p>
-      <div><button class="btn red" type="submit">Send my RSVP</button></div>
+      <div><button class="btn red" type="submit">Send my RSVP on WhatsApp</button></div>
     </form>
     <div class="done" id="done" aria-live="polite">
       <div class="ku" role="img" aria-label="KU monogram"></div>
       <h3 id="doneTitle">Dhanyavaad</h3>
       <p id="doneText">One last step: send it to the family.</p>
       <div class="sum" id="sum"></div>
-      <div class="acts"><a class="btn red" id="waLink" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn" type="button" id="copyRsvp">Copy my RSVP</button><button class="btn" type="button" id="editRsvp">Edit</button></div>
+      <div class="acts"><a class="btn red" id="waLink" href="#" target="_blank" rel="noopener">Open WhatsApp again</a><button class="btn" type="button" id="copyRsvp">Copy my RSVP</button><button class="btn" type="button" id="editRsvp">Edit</button></div>
     </div>
   </div>
 </div></section>
@@ -1410,9 +1410,9 @@ const text = r => r.att === 'yes'
 const showDone = r => {
   $('#form').style.display = 'none'; $('#done').classList.add('on');
   $('#doneTitle').textContent = r.att === 'yes' ? 'Dhanyavaad' : 'Shukriya';
-  $('#doneText').textContent = r.att === 'yes' ? `We can't wait to celebrate with you, ${r.name.split(' ')[0]}. One last step: send this to the family.` : `Your blessings mean the world, ${r.name.split(' ')[0]}. Send them to the family below.`;
+  $('#doneText').textContent = r.att === 'yes' ? `We can't wait to celebrate with you, ${r.name.split(' ')[0]}. Your RSVP is open in WhatsApp, addressed to the family.` : `Your blessings mean the world, ${r.name.split(' ')[0]}. They are open in WhatsApp, addressed to the family.`;
   const t = text(r); $('#sum').textContent = t;
-  $('#waLink').href = `https://wa.me/${RSVP_WHATSAPP}?text=${encodeURIComponent(t)}`;
+  $('#waLink').href = `https://api.whatsapp.com/send?phone=${RSVP_WHATSAPP}&text=${encodeURIComponent(t)}`;
   $('#copyRsvp').onclick = async () => { try { await navigator.clipboard.writeText(t); toast('RSVP copied'); } catch (e) { toast('Copy is not available here'); } };
 };
 $('#form').addEventListener('submit', e => {
@@ -1423,6 +1423,9 @@ $('#form').addEventListener('submit', e => {
   $('#err').textContent = '';
   try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (err) {}
   showDone(r); const bx = $('#done').getBoundingClientRect(); burst(bx.left + bx.width / 2, bx.top + 60, 110);
+  /* straight to WhatsApp, to the family's number, with the RSVP already typed */
+  const wa = $('#waLink').href, w = window.open(wa, '_blank');
+  if (w) { try { w.opener = null; } catch (er) {} } else location.href = wa;
 });
 $('#editRsvp').onclick = () => { $('#done').classList.remove('on'); $('#form').style.display = ''; };
 try { const saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved && saved.name) { fill(saved); const n = $('#savedNote'); n.hidden = false; n.textContent = `Welcome back, ${saved.name.split(' ')[0]}. Your last reply is filled in.`; } } catch (e) {}
