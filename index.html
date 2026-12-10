@@ -468,6 +468,45 @@ footer .row{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 36px;marg
 footer small{display:block;margin-top:36px;font-size:13px;color:#D8BFA7;opacity:.85}
 
 /* reveal, misc */
+/* gallery */
+.gal-body [hidden]{display:none!important}
+.gal-empty{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.gal-ph{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-bottom:22px}
+.gal-ph div{position:relative;aspect-ratio:4/5;border:1px solid var(--rule2);border-radius:4px;background:repeating-linear-gradient(135deg,transparent 0 10px,color-mix(in srgb,var(--rani) 5%,transparent) 10px 11px);display:flex;align-items:flex-end;padding:10px 12px;overflow:hidden}
+.gal-ph div:nth-child(3n+2){transform:translateY(22px)}
+.gal-ph div::before{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-100%);animation:galShine 3.6s ease-in-out infinite;animation-delay:calc(var(--i) * .35s)}
+.gal-ph span{position:relative;font:300 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+.gal-ph span b{display:block;font:400 19px/1.1 var(--hi);letter-spacing:0;text-transform:none;color:var(--rani);margin-bottom:4px}
+@keyframes galShine{0%,40%{transform:translateX(-100%)}80%,100%{transform:translateX(100%)}}
+.gal-msg .t{font:400 clamp(30px,3.6vw,46px)/1.1 var(--serif);margin:0 0 16px;color:var(--ink)}
+.gal-msg .t em{font-family:var(--accent);font-style:normal;color:var(--rani);white-space:nowrap}
+.gal-msg p{color:var(--ink2);max-width:44ch;margin:0 0 26px}
+.gal-msg b{color:var(--rani);font-weight:400}
+.gal-chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.gal-chips button{padding:8px 16px;border:1px solid var(--rule2);border-radius:999px;background:transparent;font:300 14.5px var(--sans);color:var(--ink);cursor:pointer;transition:border-color .3s,background .3s,color .3s}
+.gal-chips button .n{margin-left:8px;font:300 10px var(--mono);letter-spacing:.12em;color:var(--ink2)}
+.gal-chips button[aria-selected=true]{background:var(--red);border-color:var(--red);color:var(--paper)}
+.gal-chips button[aria-selected=true] .n{color:inherit;opacity:.75}
+.gal-grid{columns:4 240px;column-gap:12px}
+.gal-grid button{display:block;width:100%;margin:0 0 12px;padding:0;border:0;border-radius:4px;overflow:hidden;background:var(--pink2);cursor:zoom-in;break-inside:avoid;animation:galIn .6s ease both}
+.gal-grid img{display:block;width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.gal-grid button:hover img{transform:scale(1.04)}
+@keyframes galIn{from{opacity:0;transform:translateY(14px)}}
+.gal-more{text-align:center;margin-top:18px}
+.lb{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(24,14,12,.94);color:#F2E6D3;overscroll-behavior:contain}
+.lb::backdrop{background:rgba(24,14,12,.6)}
+.lb figure{margin:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 64px 20px;box-sizing:border-box;touch-action:pan-y}
+.lb img{max-width:100%;max-height:calc(100% - 44px);object-fit:contain;border-radius:2px;user-select:none}
+.lb figcaption{display:flex;gap:16px;align-items:baseline;margin-top:14px;font:italic 400 15px var(--book)}
+.lb figcaption .n{font:300 11px var(--mono);font-style:normal;letter-spacing:.16em;opacity:.7}
+.lb button,.lb a{position:absolute;color:#F2E6D3;background:none;border:0;cursor:pointer}
+.lb-x{top:10px;right:14px;width:48px;height:48px;font:300 36px/1 var(--sans)}
+.lb-a{top:50%;transform:translateY(-50%);width:56px;height:80px;font:200 54px/1 var(--sans);opacity:.75}
+.lb-a:hover{opacity:1}
+.lb-a.p{left:4px}.lb-a.n{right:4px}
+.lb-dl{top:22px;left:20px;font:300 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor}
+@media(max-width:900px){.gal-empty{grid-template-columns:1fr}.gal-ph{order:2}}
+@media(max-width:560px){.gal-ph{grid-template-columns:repeat(2,1fr)}.gal-ph div:nth-child(3n+2){transform:none}.gal-ph div:nth-child(even){transform:translateY(18px)}.gal-ph div:nth-child(n+5){display:none}.gal-grid{columns:2;column-gap:8px}.gal-grid button{margin-bottom:8px}.lb figure{padding:56px 8px 16px}.lb-a{display:none}}
 .rv{opacity:0;transform:translateY(32px);transition:opacity 1.1s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:999px;font-size:14px;transition:transform .35s ease;z-index:60;max-width:calc(100% - 32px);text-align:center}
@@ -495,7 +534,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:45;bac
   <div class="gate-in">
     <span class="ku-m" aria-hidden="true"></span>
     <p class="gk">You are invited to the wedding of</p>
-    <p class="gn">Ujjwal <span class="amp">sang</span> Kavita</p>
+    <p class="gn">Ujjwal <span class="amp">weds</span> Kavita</p>
     <p class="gd">23 to 27 February 2027 &nbsp;&middot;&nbsp; Jaipur</p>
     <button class="btn red" type="button" id="gateBtn">Open the invitation</button>
     <p class="gh"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 12.5V3.2l7-1.7v9" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="4.3" cy="12.5" r="1.8" fill="currentColor"/><circle cx="11.3" cy="10.8" r="1.8" fill="currentColor"/></svg>Best with sound on</p>
@@ -512,7 +551,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:45;bac
   <a class="mono" href="#home" aria-label="Ujjwal weds Kavita, home"><span class="ku-m" aria-hidden="true"></span></a>
   <div class="links" id="links">
     <button class="x" type="button" aria-label="Close menu" id="closeMenu">&times;</button>
-    <a href="#invitation">Invitation</a><a href="#story">The week</a><a href="#ceremonies">Ceremonies</a><a href="#venue">Venue</a><a href="#hashtags">Hashtags</a><a href="#stickers">Stickers</a>
+    <a href="#invitation">Invitation</a><a href="#story">The week</a><a href="#ceremonies">Ceremonies</a><a href="#venue">Venue</a><a href="#hashtags">Hashtags</a><a href="#stickers">Stickers</a><a href="#gallery">Gallery</a>
     <a class="btn red" href="#rsvp">RSVP</a>
   </div>
   <button class="music" id="music" type="button" aria-pressed="false" aria-label="Play music" title="Play music"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
@@ -625,6 +664,36 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:45;bac
   <div class="stk" id="sheet"></div>
   <div class="hash"><b>#UjjwalKiKavita</b><button class="btn sm" type="button" id="copyTag">Copy the hashtag</button></div>
 </div></section>
+
+<section class="band" id="gallery"><div class="wrap">
+  <div class="sh">
+    <div><p class="k"><span class="hi">तस्वीरें</span> Gallery</p><h2>Moments from <em>the wedding week</em></h2></div>
+    <p class="lede" id="galLede">From the first haldi to the last phera, every photo of the week will live here. The cameras haven't started clicking yet, so come back after 27 February.</p>
+  </div>
+  <div class="gal-body" id="galBody">
+    <div class="gal-empty" id="galEmpty">
+      <div class="gal-ph" aria-hidden="true" id="galPh"></div>
+      <div class="gal-msg">
+        <p class="t">The album opens <em>after the pheras</em></p>
+        <p>Our photographers will add the best shots ceremony by ceremony. Clicked something lovely yourself? Tag it <b>#UjjwalKiKavita</b> so we find it.</p>
+        <a class="btn red" id="galRemind" href="#" target="_blank" rel="noopener">Remind me when photos are up</a>
+      </div>
+    </div>
+    <div class="gal-full" id="galFull" hidden>
+      <div class="gal-chips" id="galChips" role="tablist" aria-label="Filter by ceremony"></div>
+      <div class="gal-grid" id="galGrid"></div>
+      <div class="gal-more"><button class="btn" type="button" id="galMore" hidden>Show more photos</button></div>
+    </div>
+  </div>
+</div></section>
+
+<dialog class="lb" id="lb" aria-label="Photo viewer">
+  <figure><img id="lbImg" alt=""><figcaption><span id="lbCap"></span><span class="n" id="lbN"></span></figcaption></figure>
+  <button class="lb-x" type="button" id="lbX" aria-label="Close">&times;</button>
+  <button class="lb-a p" type="button" id="lbP" aria-label="Previous photo">&lsaquo;</button>
+  <button class="lb-a n" type="button" id="lbNx" aria-label="Next photo">&rsaquo;</button>
+  <a class="lb-dl" id="lbDl" href="#" download>Download</a>
+</dialog>
 
 <section class="band almond" id="rsvp"><div class="bp" aria-hidden="true"></div><div class="wrap rs-g">
   <div class="rs-side">
@@ -1193,6 +1262,54 @@ const stLabel = (w, kind) => {
   const tag = kind === 'tag', fs = tag ? 12.5 : 15, wd = Math.min(188, Math.round(w.length * (tag ? 8.4 : 8.6) + 34));
   return `<rect class="stp" x="${100 - wd / 2}" y="164" width="${wd}" height="32" rx="16" fill="#7D1E17" stroke="#FFFFFF" stroke-width="3"/><text class="stt" x="100" y="185" text-anchor="middle" font-family="Jost, Arial, sans-serif" font-weight="500" letter-spacing="${tag ? 1 : .6}" font-size="${fs}" fill="#F7F3ED">${w}</text>`;
 };
+/* ---------- gallery ----------
+   Photos live in the GitHub repo under gallery/. add_photos.py resizes them and writes gallery/photos.json:
+   {"photos":[{"src":"gallery/haldi/0001.jpg","thumb":"gallery/haldi/t/0001.jpg","w":1600,"h":1067,"c":"Haldi","cap":""}]}
+   Without photos.json, images uploaded straight into gallery/<Ceremony>/ on github.com are listed through the GitHub API. */
+const GAL_REPO = 'vidgenrv1-commits/bittu-goni', GAL_PAGE = 24;
+(() => {
+  const ph = ['Ganesh Nimantran', 'Haldi', 'Mehndi', 'Sangeet', 'Baraat', 'Phere'];
+  $('#galPh').innerHTML = ph.map((n, i) => `<div style="--i:${i}"><span><b>${(EV.find(e => e.n === n) || {}).h || ''}</b>${n}</span></div>`).join('');
+  $('#galRemind').href = gcal('Ujjwal weds Kavita: the wedding photos are up', Date.UTC(2027, 2, 15, 4, 30), Date.UTC(2027, 2, 15, 5, 0), '', 'Open the wedding site and go to the Gallery: ' + location.href.split('#')[0] + '#gallery');
+  const IMG = /\.(jpe?g|png|webp|avif)$/i;
+  const order = n => { const i = EV.findIndex(e => e.n.toLowerCase() === n.toLowerCase()); return i < 0 ? 99 : i; };
+  const nice = f => { const t = f.replace(/[-_]+/g, ' '), e = EV.find(x => x.n.toLowerCase() === t.toLowerCase()); return e ? e.n : t.replace(/\b\w/g, c => c.toUpperCase()); };
+  const fromManifest = () => fetch('gallery/photos.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => j && Array.isArray(j.photos) && j.photos.length ? j.photos : null);
+  const fromRepo = () => fetch(`https://api.github.com/repos/${GAL_REPO}/git/trees/main?recursive=1`).then(r => r.ok ? r.json() : null).then(j => {
+    if (!j || !j.tree) return null;
+    const ps = j.tree.filter(t => t.type === 'blob' && /^gallery\/[^/]+\/[^/]+$/.test(t.path) && IMG.test(t.path)).map(t => ({src: t.path, thumb: t.path, c: nice(t.path.split('/')[1]), cap: ''}));
+    return ps.length ? ps : null;
+  });
+  const load = () => fromManifest().catch(() => null).then(p => p || fromRepo().catch(() => null));
+  let all = [], view = [], shown = 0, cur = 0;
+  const grid = $('#galGrid'), more = $('#galMore'), lb = $('#lb'), img = $('#lbImg');
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
+  const tile = (p, i) => `<button type="button" data-i="${i}" aria-label="Open photo ${i + 1}${p.c ? ', ' + esc(p.c) : ''}"><img src="${esc(p.thumb || p.src)}" alt="${esc(p.cap || p.c || 'Wedding photo')}" loading="lazy" decoding="async"${p.w && p.h ? ` width="${+p.w}" height="${+p.h}"` : ''}></button>`;
+  const page = () => { const nx = view.slice(shown, shown + GAL_PAGE); grid.insertAdjacentHTML('beforeend', nx.map((p, k) => tile(p, shown + k)).join('')); shown += nx.length; more.hidden = shown >= view.length; };
+  const filter = c => { view = c ? all.filter(p => p.c === c) : all; shown = 0; grid.innerHTML = ''; page(); $$('#galChips button').forEach(b => b.setAttribute('aria-selected', String((b.dataset.c || '') === (c || '')))); };
+  const show = i => { cur = (i + view.length) % view.length; const p = view[cur]; img.src = p.src; img.alt = p.cap || p.c || 'Wedding photo'; $('#lbCap').textContent = p.cap || p.c || ''; $('#lbN').textContent = `${cur + 1} / ${view.length}`; $('#lbDl').href = p.src; };
+  load().then(ps => {
+    if (!ps) return;
+    all = ps.map(p => ({...p, c: p.c || ''})).sort((a, b) => order(a.c) - order(b.c));
+    const cs = [...new Set(all.map(p => p.c).filter(Boolean))];
+    $('#galChips').innerHTML = `<button type="button" role="tab" data-c="" aria-selected="true">All<span class="n">${all.length}</span></button>` + (cs.length > 1 ? cs.map(c => `<button type="button" role="tab" data-c="${esc(c)}" aria-selected="false">${esc(c)}<span class="n">${all.filter(p => p.c === c).length}</span></button>`).join('') : '');
+    $('#galLede').textContent = 'Every photo from the wedding week, ceremony by ceremony. Tap any photo to see it big, swipe through, and download your favourites.';
+    $('#galEmpty').hidden = true; $('#galFull').hidden = false; filter('');
+  });
+  $('#galChips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) filter(b.dataset.c); });
+  more.addEventListener('click', page);
+  grid.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; show(+b.dataset.i); if (lb.showModal) lb.showModal(); else lb.setAttribute('open', ''); });
+  $('#lbX').addEventListener('click', () => lb.close());
+  $('#lbP').addEventListener('click', () => show(cur - 1));
+  $('#lbNx').addEventListener('click', () => show(cur + 1));
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'FIGURE') lb.close(); });
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(cur + 1); else if (e.key === 'ArrowLeft') show(cur - 1); });
+  let sx = null;
+  img.addEventListener('pointerdown', e => { sx = e.clientX; });
+  img.addEventListener('pointerup', e => { if (sx === null) return; const d = e.clientX - sx; sx = null; if (Math.abs(d) > 40) show(cur + (d < 0 ? 1 : -1)); });
+  img.addEventListener('dragstart', e => e.preventDefault());
+})();
+
 const STK = [['shaadi','Shaadi Mubarak','acc'],['hashtag','#UjjwalKiKavita','tag'],['fufaji','Fufaji Naraz Hai','baked'],['khaana','Khaana Kab Hai?','baked'],['shubh','Shubh Vivah','acc'],['dulhan','Dulhan','acc'],['nagin','Nagin Dance','baked'],['photo','Bas Ek Photo Aur','baked'],['dulhe','Dulhe Raja','acc'],['joote','Joote Hamare Paas','baked'],['shagun','Shagun Diya?','baked'],['ladkiwale','Team Ladkiwale','acc'],['ladkewale','Team Ladkewale','acc'],['haldi','Haldi Lag Gayi','baked'],['neend','Neend Aa Rahi Hai','baked'],['shukriya','Shukriya','acc']].filter(([id]) => STIMG[id]);
 $('#sheet').innerHTML = STK.map(([id, w, kind]) => `<figure><svg id="stk-${id}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(w)} sticker"><image href="data:image/webp;base64,${STIMG[id]}" x="2" y="0" width="196" height="178" preserveAspectRatio="xMidYMid meet"/>${stLabel(w, kind)}</svg><figcaption>${esc(w)}</figcaption><button class="btn sm wa" type="button" data-id="${id}" data-w="${esc(w)}" data-k="${kind}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/><path fill="#fff" d="M17.2 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1a7.6 7.6 0 0 1-3.8-3.3c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-1 .9-1 2.3s1 2.6 1.1 2.8c.1.2 2 3 4.8 4.2 1.8.8 2.5.8 3.4.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3Z"/></svg>Add to WhatsApp</button></figure>`).join('');
 document.fonts.ready.then(() => $$('#sheet svg').forEach(sv => {
@@ -1290,7 +1407,7 @@ function burst(x, y, n) { if (reduce) return; for (let i = 0; i < n; i++) { cons
 
 /* ---------- reveals, ghost words, nav state ---------- */
 {
-  const GH = {invitation: 'nimantran', story: 'hafta', venue: 'gulabi', hashtags: 'shabd', stickers: 'chhaap', rsvp: 'padhariye'};
+  const GH = {invitation: 'nimantran', story: 'hafta', venue: 'gulabi', hashtags: 'shabd', stickers: 'chhaap', gallery: 'yaadein', rsvp: 'padhariye'};
   Object.entries(GH).forEach(([id, w]) => { const el = document.getElementById(id); if (el) el.insertAdjacentHTML('afterbegin', `<p class="ghost2" aria-hidden="true">${w}</p>`); });
   const ghosts = $$('.ghost2');
   const onScroll = () => {
@@ -1300,7 +1417,7 @@ function burst(x, y, n) { if (reduce) return; for (let i = 0; i < n; i++) { cons
   addEventListener('scroll', onScroll, {passive: true}); onScroll();
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
-    $$('.sh, .inv-t>*, .mile, .stk figure, .rs-side>*, .hash, .ht-hero, .ht-card, .ht-cer').forEach(el => { el.classList.add('rv'); el.style.transitionDelay = (Math.min([...el.parentElement.children].indexOf(el), 6) * 70) + 'ms'; });
+    $$('.sh, .inv-t>*, .mile, .stk figure, .rs-side>*, .hash, .ht-hero, .ht-card, .ht-cer, .gal-body').forEach(el => { el.classList.add('rv'); el.style.transitionDelay = (Math.min([...el.parentElement.children].indexOf(el), 6) * 70) + 'ms'; });
     $$('.rv').forEach(el => io.observe(el));
     const pio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); pio.unobserve(e.target); } }), {threshold: .25});
     pio.observe($('#palace'));
