@@ -474,10 +474,9 @@ footer small{display:block;margin-top:36px;font-size:13px;color:#D8BFA7;opacity:
 /* gallery */
 .gal-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
 .gal-cd .k2{margin:0;font:300 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--rani)}
-.gal-cd .count{margin:16px 0 18px}
+.gal-cd .count{margin:16px 0 0}
 #galCount[hidden]{display:none}
-.gal-when{margin:0;color:var(--ink2);font-size:15px}
-.gal-lock{max-width:470px;margin:0 0 20px}
+.gal-lock{max-width:470px;margin:0}
 .gal-lock label{display:block;margin-bottom:4px;font:300 10.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)}
 .gal-row{display:flex;gap:16px;align-items:flex-end}
 .gal-lock input{flex:1;min-width:0;font:300 16px var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--rule2);border-radius:0;padding:10px 0;transition:border-color .3s}
@@ -657,7 +656,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:45;bac
 <section class="band" id="gallery"><div class="wrap">
   <div class="sh">
     <div><p class="k"><span class="hi">तस्वीरें</span> Gallery</p><h2>Moments from <em>the wedding week</em></h2></div>
-    <p class="lede">From the first haldi to the last phera, every photo of the week will go into one private Google Drive album for the family and guests.</p>
   </div>
   <div class="gal-body">
     <div class="gal-cd">
@@ -665,17 +663,14 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:45;bac
       <div class="count" id="galCount" aria-label="Time until the phere">
         <div><b data-k="d">&mdash;</b><span>days</span></div><div><b data-k="h">&mdash;</b><span>hours</span></div><div><b data-k="m">&mdash;</b><span>minutes</span></div><div><b data-k="s">&mdash;</b><span>seconds</span></div>
       </div>
-      <p class="gal-when" id="galWhen">Saturday, 27 February 2027 &middot; 11:00 pm &middot; Royal Palace, Neem ka Thana</p>
     </div>
     <div class="gal-msg">
       <p class="t">The album opens <em>after the pheras</em></p>
-      <p>Our photographers will add the best shots ceremony by ceremony. The album is password protected, and the family will share the password on WhatsApp once it is ready. Clicked something lovely yourself? Tag it <b>#UjjwalKiKavita</b>.</p>
+      <p>The family will share the password on WhatsApp.</p>
       <form class="gal-lock" id="galLock" autocomplete="off" novalidate>
-        <label for="galPw">Album password</label>
-        <div class="gal-row"><input type="password" id="galPw" placeholder="Enter the password" autocomplete="off" spellcheck="false"><button class="btn red" type="submit">Open the album</button></div>
+        <div class="gal-row"><input type="password" id="galPw" placeholder="Album password" aria-label="Album password" autocomplete="off" spellcheck="false"><button class="btn red" type="submit">Open the album</button></div>
         <p class="gal-note" id="galNote" role="status" aria-live="polite"></p>
       </form>
-      <a class="btn" id="galRemind" href="#" target="_blank" rel="noopener">Remind me when photos are up</a>
     </div>
   </div>
 </div></section>
@@ -1253,15 +1248,16 @@ const stLabel = (w, kind) => {
    To change the link or the password, make a new album.json with tools/album-lock.html and replace the file in the repo. */
 (() => {
   let LOCK = null, KEY = '';
-  $('#galRemind').href = gcal('Ujjwal weds Kavita: the wedding photos are up', Date.UTC(2027, 2, 15, 4, 30), Date.UTC(2027, 2, 15, 5, 0), '', 'Open the wedding site and go to the Gallery: ' + location.href.split('#')[0] + '#gallery');
   const form = $('#galLock'), note = $('#galNote'), pw = $('#galPw');
   const ok = u => /^https:\/\/(drive|photos)\.google\.com\//.test(u);
   const b64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
   const unlocked = url => {
     const a = document.createElement('a'); a.className = 'btn red'; a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open the album in Google Drive';
-    form.innerHTML = '<p class="gal-ok">The album is open.</p>';
+    const box = form.closest('.gal-msg'), intro = box.querySelector('.t + p');
+    box.querySelector('.t').innerHTML = 'The album <em>is open</em>'; if (intro) intro.remove();
+    form.innerHTML = '';
     form.appendChild(a);
-    form.insertAdjacentHTML('beforeend', '<p class="gal-note">In Google Drive, open any photo and tap Download, or use Download all at the top of the folder.</p>');
+    form.insertAdjacentHTML('beforeend', '<p class="gal-note">Tap Download on any photo, or Download all.</p>');
   };
   const ready = fetch('album.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(j => {
     if (!j || !j.s || !j.i || !j.c || !j.n) return;
@@ -1273,7 +1269,7 @@ const stLabel = (w, kind) => {
     const p = pw.value.trim();
     if (!p) { note.textContent = 'Please enter the album password.'; pw.focus(); return; }
     await ready;
-    if (!LOCK) { note.textContent = 'The album is not open yet. The family will share the password after the pheras.'; return; }
+    if (!LOCK) { note.textContent = 'The album opens after the pheras.'; return; }
     note.textContent = 'Checking...';
     try {
       const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(p), 'PBKDF2', false, ['deriveKey']);
@@ -1282,7 +1278,7 @@ const stLabel = (w, kind) => {
       if (!ok(url)) throw new Error('bad link');
       try { localStorage.setItem(KEY, url); } catch (er) {}
       unlocked(url);
-    } catch (err) { note.textContent = 'That password does not match. Please check it and try again.'; pw.select(); }
+    } catch (err) { note.textContent = 'Wrong password, please try again.'; pw.select(); }
   });
 })();
 
@@ -1359,7 +1355,7 @@ const cd = {d: $$('[data-k=d]'), h: $$('[data-k=h]'), m: $$('[data-k=m]'), s: $$
 const tick = () => { let ms = Math.max(0, WEDDING_UTC - Date.now()); const d = Math.floor(ms / 864e5); ms -= d * 864e5; const h = Math.floor(ms / 36e5); ms -= h * 36e5; const m = Math.floor(ms / 6e4); const s = Math.floor((ms - m * 6e4) / 1e3);
   const put = (els, v) => els.forEach(el => { el.textContent = v; });
   put(cd.d, d); put(cd.h, String(h).padStart(2, '0')); put(cd.m, String(m).padStart(2, '0')); put(cd.s, String(s).padStart(2, '0'));
-  if (Date.now() >= WEDDING_UTC && !$('#galCount').hidden) { $('#galCount').hidden = true; $('#galCdK').textContent = 'Ujjwal weds Kavita'; $('#galWhen').textContent = 'Married on 27 February 2027, at Royal Palace, Neem ka Thana.'; } };
+  if (Date.now() >= WEDDING_UTC && !$('#galCount').hidden) { $('#galCount').hidden = true; $('#galCdK').textContent = 'Married on 27 February 2027'; } };
 tick(); setInterval(tick, 1000);
 
 /* ---------- nav ---------- */
