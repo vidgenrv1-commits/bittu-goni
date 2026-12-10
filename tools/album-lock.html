@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Album lock · Ujjwal weds Kavita</title>
+<style>
+  :root { --paper: #F6EFE6; --ink: #2A1A16; --ink2: #6B5650; --red: #7D1E17; --rule: rgba(125, 30, 23, .22); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 620px; margin: 0 auto; padding: 48px 22px 80px; }
+  h1 { font: 400 34px/1.15 Georgia, serif; margin: 0 0 8px; }
+  h2 { font: 400 22px/1.2 Georgia, serif; margin: 44px 0 6px; }
+  p { color: var(--ink2); margin: 0 0 14px; }
+  label { display: block; margin: 20px 0 4px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); }
+  input, textarea { width: 100%; font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 11px 13px; }
+  textarea { height: 92px; font: 13px/1.4 ui-monospace, Consolas, monospace; resize: vertical; }
+  button, .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 22px; margin: 18px 10px 0 0; border-radius: 999px; border: 1px solid var(--red); background: var(--red); color: #fff; font: inherit; text-decoration: none; cursor: pointer; }
+  .ghost { background: transparent; color: var(--red); }
+  .msg { min-height: 1.6em; margin-top: 12px; color: var(--red); }
+  .card { background: #fff8; border: 1px solid var(--rule); border-radius: 14px; padding: 6px 22px 22px; margin-top: 22px; }
+  ol { color: var(--ink2); padding-left: 20px; } li { margin: 6px 0; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Wedding album lock</h1>
+  <p>Use this page to change the Google Drive link or the password for the Gallery on the wedding site. Nothing typed here is sent anywhere: the lock is made in this browser.</p>
+
+  <div class="card">
+    <h2>1. Make a new lock</h2>
+    <label for="url">Google Drive folder link</label>
+    <input id="url" type="url" placeholder="https://drive.google.com/drive/folders/..." autocomplete="off">
+    <label for="pw">Album password</label>
+    <input id="pw" type="text" placeholder="The password guests will type" autocomplete="off" spellcheck="false">
+    <button id="make" type="button">Make the lock</button>
+    <p class="msg" id="makeMsg" role="status"></p>
+    <div id="out" hidden>
+      <label for="json">The new album.json</label>
+      <textarea id="json" readonly></textarea>
+      <button id="copy" type="button">Copy it</button>
+      <a class="btn ghost" id="dl" download="album.json" href="#">Download album.json</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Put it on the site</h2>
+    <ol>
+      <li>Click <b>Copy it</b> above.</li>
+      <li>Open <a href="https://github.com/vidgenrv1-commits/bittu-goni/edit/main/album.json" target="_blank" rel="noopener">album.json on GitHub</a> (sign in if asked).</li>
+      <li>Select everything in the file, paste, and click <b>Commit changes</b>.</li>
+      <li>The site picks it up in about a minute. Guests who unlocked the old album will be asked for the new password.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>3. Check a password on the live site</h2>
+    <label for="test">Password to check</label>
+    <input id="test" type="text" autocomplete="off" spellcheck="false">
+    <button class="ghost" id="check" type="button">Check</button>
+    <p class="msg" id="checkMsg" role="status"></p>
+  </div>
+</main>
+<script>
+/* Must match the wedding site: PBKDF2-SHA256 (n iterations) -> AES-GCM 256, password trimmed. */
+const N = 250000, enc = new TextEncoder();
+const $ = s => document.querySelector(s);
+const toB64 = u => btoa(String.fromCharCode(...u)), fromB64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+const okUrl = u => /^https:\/\/(drive|photos)\.google\.com\//.test(u);
+const keyFor = async (pw, salt, n, use) => {
+  const km = await crypto.subtle.importKey('raw', enc.encode(pw.trim()), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name: 'PBKDF2', salt, iterations: n, hash: 'SHA-256'}, km, {name: 'AES-GCM', length: 256}, false, [use]);
+};
+const openLock = async (lock, pw) => new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: fromB64(lock.i)}, await keyFor(pw, fromB64(lock.s), lock.n, 'decrypt'), fromB64(lock.c)));
+
+$('#make').onclick = async () => {
+  const url = $('#url').value.trim().replace(/&usp=[^&]*$/, ''), pw = $('#pw').value.trim(), msg = $('#makeMsg');
+  if (!okUrl(url)) { msg.textContent = 'Paste a Google Drive link that starts with https://drive.google.com/'; return; }
+  if (pw.length < 4) { msg.textContent = 'Use a password of at least 4 characters.'; return; }
+  msg.textContent = 'Making the lock...';
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const c = new Uint8Array(await crypto.subtle.encrypt({name: 'AES-GCM', iv}, await keyFor(pw, salt, N, 'encrypt'), enc.encode(url)));
+  const lock = {s: toB64(salt), i: toB64(iv), c: toB64(c), n: N};
+  if (await openLock(lock, pw) !== url) { msg.textContent = 'Something went wrong, please try again.'; return; }
+  const text = JSON.stringify(lock);
+  $('#json').value = text;
+  $('#dl').href = URL.createObjectURL(new Blob([text], {type: 'application/json'}));
+  $('#out').hidden = false;
+  msg.textContent = 'Done. Now copy it and put it on the site (step 2).';
+};
+$('#copy').onclick = async () => { try { await navigator.clipboard.writeText($('#json').value); $('#makeMsg').textContent = 'Copied.'; } catch (e) { $('#json').select(); $('#makeMsg').textContent = 'Press Ctrl+C to copy.'; } };
+$('#check').onclick = async () => {
+  const msg = $('#checkMsg'); msg.textContent = 'Checking...';
+  try {
+    const lock = await fetch('../album.json', {cache: 'no-store'}).then(r => { if (!r.ok) throw 0; return r.json(); });
+    try { const url = await openLock(lock, $('#test').value); msg.textContent = 'That password works. It opens: ' + url; }
+    catch (e) { msg.textContent = 'That password does not open the album on the live site.'; }
+  } catch (e) { msg.textContent = 'Could not read album.json from the site.'; }
+};
+</script>
+</body>
+</html>

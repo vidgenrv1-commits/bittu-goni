@@ -1248,13 +1248,13 @@ const stLabel = (w, kind) => {
   return `<rect class="stp" x="${100 - wd / 2}" y="164" width="${wd}" height="32" rx="16" fill="#7D1E17" stroke="#FFFFFF" stroke-width="3"/><text class="stt" x="100" y="185" text-anchor="middle" font-family="Jost, Arial, sans-serif" font-weight="500" letter-spacing="${tag ? 1 : .6}" font-size="${fs}" fill="#F7F3ED">${w}</text>`;
 };
 /* ---------- gallery: password-locked Google Drive album ----------
-   GAL_LOCK holds the album's Drive link encrypted with the album password (PBKDF2-SHA256 + AES-GCM),
-   so the link is not readable from the page source. null = the album is not set up yet. */
-const GAL_LOCK = null;
+   album.json (next to this page) holds the album's Drive link encrypted with the album password
+   (PBKDF2-SHA256 + AES-GCM), so the link is not readable without the password.
+   To change the link or the password, make a new album.json with tools/album-lock.html and replace the file in the repo. */
 (() => {
+  let LOCK = null, KEY = '';
   $('#galRemind').href = gcal('Ujjwal weds Kavita: the wedding photos are up', Date.UTC(2027, 2, 15, 4, 30), Date.UTC(2027, 2, 15, 5, 0), '', 'Open the wedding site and go to the Gallery: ' + location.href.split('#')[0] + '#gallery');
   const form = $('#galLock'), note = $('#galNote'), pw = $('#galPw');
-  const KEY = GAL_LOCK ? 'uk-album-' + GAL_LOCK.s : '';
   const ok = u => /^https:\/\/(drive|photos)\.google\.com\//.test(u);
   const b64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
   const unlocked = url => {
@@ -1263,17 +1263,22 @@ const GAL_LOCK = null;
     form.appendChild(a);
     form.insertAdjacentHTML('beforeend', '<p class="gal-note">In Google Drive, open any photo and tap Download, or use Download all at the top of the folder.</p>');
   };
-  try { const u = KEY && localStorage.getItem(KEY); if (u && ok(u)) unlocked(u); } catch (e) {}
+  const ready = fetch('album.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(j => {
+    if (!j || !j.s || !j.i || !j.c || !j.n) return;
+    LOCK = j; KEY = 'uk-album-' + j.s + j.i;  /* a new link or password makes a new key, so old unlocks lapse */
+    try { const u = localStorage.getItem(KEY); if (u && ok(u)) unlocked(u); } catch (e) {}
+  }).catch(() => {});
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const p = pw.value.trim();
     if (!p) { note.textContent = 'Please enter the album password.'; pw.focus(); return; }
-    if (!GAL_LOCK) { note.textContent = 'The album is not open yet. The family will share the password after the pheras.'; return; }
+    await ready;
+    if (!LOCK) { note.textContent = 'The album is not open yet. The family will share the password after the pheras.'; return; }
     note.textContent = 'Checking...';
     try {
       const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(p), 'PBKDF2', false, ['deriveKey']);
-      const key = await crypto.subtle.deriveKey({name: 'PBKDF2', salt: b64(GAL_LOCK.s), iterations: GAL_LOCK.n, hash: 'SHA-256'}, km, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
-      const url = new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64(GAL_LOCK.i)}, key, b64(GAL_LOCK.c)));
+      const key = await crypto.subtle.deriveKey({name: 'PBKDF2', salt: b64(LOCK.s), iterations: LOCK.n, hash: 'SHA-256'}, km, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+      const url = new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64(LOCK.i)}, key, b64(LOCK.c)));
       if (!ok(url)) throw new Error('bad link');
       try { localStorage.setItem(KEY, url); } catch (er) {}
       unlocked(url);
