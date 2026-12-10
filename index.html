@@ -422,6 +422,22 @@ html.themed .cover,html.themed .gate,html.themed .intro-ov:not(.dive){background
 .hash{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:64px;padding-top:36px;border-top:1px solid var(--rule)}
 .hash b{font:400 clamp(26px,3vw,36px)/1 var(--book);color:var(--rani);font-weight:400}
 @media(max-width:900px){.stk{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 14px}}
+.stk-hint{display:none}
+/* phones: one swipeable row instead of a long grid */
+@media(max-width:640px){
+  .stk{--pad:max(6vw,16px);display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);margin-inline:calc(-1 * var(--pad));padding:8px var(--pad) 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .stk::-webkit-scrollbar{display:none}
+  .stk figure{flex:0 0 44%;scroll-snap-align:start;min-width:0}
+  .stk figure.rv{opacity:1;transform:none;transition:none}
+  .stk figure:hover svg{transform:none}
+  .stk figcaption{font-size:13px;margin:8px 0}
+  .stk .btn{padding-inline:12px;font-size:12px}
+  .stk-tabs{margin:-8px 0 14px}
+  .stk-hint{display:flex;align-items:center;justify-content:center;gap:8px;font:300 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);opacity:.75;margin:0 0 6px}
+  .stk-hint i{font-style:normal;display:inline-block;animation:stkNudge 1.6s ease-in-out infinite}
+  .hash{margin-top:36px;padding-top:28px}
+}
+@keyframes stkNudge{0%,100%{transform:none}50%{transform:translateX(5px)}}
 
 /* rsvp */
 .rs-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,7vw,100px);align-items:start}
@@ -651,6 +667,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:45;bac
     <p class="lede">Little hand-painted stickers from the wedding week, a few of them silly. On your phone, tap Add to WhatsApp to send one straight into a chat, then tap it there and add it to your favourites.</p>
   </div>
   <div class="gal-chips stk-tabs" id="stkTabs" role="tablist" aria-label="Sticker sets"><button type="button" role="tab" data-f="" aria-selected="true">Everyone</button><button type="button" role="tab" data-f="g" aria-selected="false">Team Groom</button><button type="button" role="tab" data-f="b" aria-selected="false">Team Bride</button></div>
+  <p class="stk-hint" aria-hidden="true">Swipe for more stickers <i>&rarr;</i></p>
   <div class="stk" id="sheet"></div>
   <div class="hash"><b>#VitaminU</b><button class="btn sm" type="button" id="copyTag">Copy the hashtag</button></div>
 </div></section>
@@ -1782,6 +1799,7 @@ const SIDE = (() => {
     $$('#stkTabs button').forEach(x => x.setAttribute('aria-selected', x === b ? 'true' : 'false'));
     if (b.dataset.f) sheet.dataset.f = b.dataset.f; else delete sheet.dataset.f;
     sheet.querySelectorAll('figure').forEach(f => f.classList.add('in'));
+    sheet.scrollTo({left: 0, behavior: 'smooth'});
   });
   if (!counts.g || !counts.b) tabs.hidden = true;
   mark();
