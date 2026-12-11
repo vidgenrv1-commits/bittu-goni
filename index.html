@@ -127,11 +127,6 @@ body.locked .burger{visibility:hidden}
 .cover>*{position:relative;z-index:1}
 .cover .ghost{position:absolute;z-index:0;left:50%;top:46%;transform:translate(-50%,-50%);margin:0;font:400 clamp(140px,26vw,360px)/1 var(--accent);color:rgba(125,30,23,.035);white-space:nowrap;pointer-events:none;user-select:none}
 .cover .sky{position:absolute;left:0;right:0;bottom:0;width:100%;height:min(max(clamp(80px,15vh,150px),13.4vw),30vh);z-index:0;color:rgba(125,30,23,.075);pointer-events:none}
-.cover .kites{position:absolute;inset:0;z-index:0;pointer-events:none}
-.ck{position:absolute;overflow:visible}
-.ck1{left:7%;top:0;width:70px}.ck2{right:7%;top:0;width:60px}.ck3{right:21%;top:0;width:46px}
-.lan{animation:lan 6s ease-in-out var(--a,0s) infinite alternate;transform-box:view-box;transform-origin:50% 0}
-@keyframes lan{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 .kite{animation:kite 5.5s ease-in-out var(--a,0s) infinite alternate;transform-box:fill-box;transform-origin:50% 85%}
 @keyframes kite{from{transform:rotate(-8deg)}to{transform:rotate(7deg) translate(3px,-5px)}}
 .bp{position:absolute;left:0;right:0;top:0;height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='26' viewBox='0 0 52 26'%3E%3Cg fill='%23A3402B'%3E%3Ccircle cx='3.25' cy='2.5' r='1.1'/%3E%3Ccircle cx='9.75' cy='2.5' r='1.1'/%3E%3Ccircle cx='16.25' cy='2.5' r='1.1'/%3E%3Ccircle cx='22.75' cy='2.5' r='1.1'/%3E%3Ccircle cx='29.25' cy='2.5' r='1.1'/%3E%3Ccircle cx='35.75' cy='2.5' r='1.1'/%3E%3Ccircle cx='42.25' cy='2.5' r='1.1'/%3E%3Ccircle cx='48.75' cy='2.5' r='1.1'/%3E%3Ccircle cx='3.25' cy='23.5' r='1.1'/%3E%3Ccircle cx='9.75' cy='23.5' r='1.1'/%3E%3Ccircle cx='16.25' cy='23.5' r='1.1'/%3E%3Ccircle cx='22.75' cy='23.5' r='1.1'/%3E%3Ccircle cx='29.25' cy='23.5' r='1.1'/%3E%3Ccircle cx='35.75' cy='23.5' r='1.1'/%3E%3Ccircle cx='42.25' cy='23.5' r='1.1'/%3E%3Ccircle cx='48.75' cy='23.5' r='1.1'/%3E%3Ccircle cx='13.00' cy='9.20' r='2.7'/%3E%3Ccircle cx='16.61' cy='11.83' r='2.7'/%3E%3Ccircle cx='15.23' cy='16.07' r='2.7'/%3E%3Ccircle cx='10.77' cy='16.07' r='2.7'/%3E%3Ccircle cx='9.39' cy='11.83' r='2.7'/%3E%3Ccircle cx='39' cy='9' r='1.6'/%3E%3C/g%3E%3Ccircle cx='13' cy='13' r='1.8' fill='%23D9A441'/%3E%3Cg fill='%236E8B4E'%3E%3Cellipse cx='36' cy='14' rx='4' ry='1.8' transform='rotate%28-35 36 14%29'/%3E%3Cellipse cx='42' cy='14' rx='4' ry='1.8' transform='rotate%2835 42 14%29'/%3E%3C/g%3E%3C/svg%3E") repeat-x center/52px 26px;opacity:.7;pointer-events:none}
@@ -300,7 +295,7 @@ html.gated .intro-ov{animation:none}
   .sc-count{top:96px;font-size:12px}
 }
 @media(max-width:760px){
-  .ck3{display:none}.ck1{left:4%;top:0;width:40px}.ck2{right:4%;top:0;width:34px}
+  
   .scn.two .ds{display:none}
 }
 /* phones held sideways and other short screens */
@@ -543,7 +538,7 @@ footer small{display:block;margin-top:36px;font-size:13px;color:#D8BFA7;opacity:
 .toast.on{transform:translate(-50%,0)}
 #burst{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:55}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:45;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.18;mix-blend-mode:multiply}
-@media(prefers-reduced-motion:reduce){.music .eq i,.music::after{animation:none!important}.kite,.lan{animation:none}.rv{opacity:1;transform:none;transition:none}.petals{display:none}.dr,.palace .dl{animation:none;stroke-dashoffset:0}.fade,.wipe{animation:none;opacity:1;clip-path:none}.palace .fd{opacity:1}.rs-side canvas{animation:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.music .eq i,.music::after{animation:none!important}.kite{animation:none}.rv{opacity:1;transform:none;transition:none}.petals{display:none}.dr,.palace .dl{animation:none;stroke-dashoffset:0}.fade,.wipe{animation:none;opacity:1;clip-path:none}.palace .fd{opacity:1}.rs-side canvas{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -592,7 +587,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:45;bac
 <header class="band cover" id="home">
   <div class="petals" aria-hidden="true"><i style="--x:6%;--s:14px;--d:19s;--dl:-3s"></i><i style="--x:14%;--s:10px;--d:24s;--dl:-11s"></i><i style="--x:23%;--s:16px;--d:21s;--dl:-7s"></i><i style="--x:33%;--s:9px;--d:26s;--dl:-15s"></i><i style="--x:48%;--s:13px;--d:22s;--dl:-5s"></i><i style="--x:58%;--s:10px;--d:27s;--dl:-18s"></i><i style="--x:67%;--s:15px;--d:20s;--dl:-9s"></i><i style="--x:76%;--s:9px;--d:25s;--dl:-2s"></i><i style="--x:88%;--s:13px;--d:23s;--dl:-13s"></i><i style="--x:95%;--s:11px;--d:28s;--dl:-8s"></i><i style="--x:40%;--s:11px;--d:29s;--dl:-21s"></i><i style="--x:81%;--s:12px;--d:28s;--dl:-1s"></i></div>
   <p class="ghost" aria-hidden="true">shaadi</p>
-  <div class="kites" id="coverKites" aria-hidden="true"></div>
   <svg class="sky" viewBox="0 0 1200 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path id="coverSky" fill="currentColor"/></svg>
   <p class="chips" id="coverChips"></p>
   <p class="shl">॥ श्री गणेशाय नमः ॥</p>
@@ -940,10 +934,6 @@ const SKYLINE = (() => {
 })();
 const kiteSVG = (col, a) => `<g class="kite" style="--a:${a}s"><path d="M0 -20L15 0L0 24L-15 0Z" fill="${col}"/><path d="M0 -20V24M-15 0H15" stroke="#7D1E17" stroke-width=".8" stroke-opacity=".45" fill="none"/><path d="M0 24L-4 31H4Z" fill="${col}"/><path d="M0 30c-5 7 5 11 0 18" fill="none" stroke="${col}" stroke-width="1.3"/></g>`;
 $('#coverSky').setAttribute('d', SKYLINE);
-/* the cover: brass-capped lanterns hanging over the Pink City, swaying a little */
-const lanternSVG = (col, L) => `<path d="M0 0V${L}" stroke="rgba(125,30,23,.3)" stroke-width="1"/><path d="M-6 ${L}h12l3 6h-18z" fill="#C9A15A"/><path d="M-9 ${L + 6}C-22 ${L + 16} -22 ${L + 38} -9 ${L + 48}H9C22 ${L + 38} 22 ${L + 16} 9 ${L + 6}Z" fill="${col}"/><ellipse cx="0" cy="${L + 27}" rx="8" ry="12" fill="#FFF1C2" opacity=".5"/><path d="M0 ${L + 6}V${L + 48}M-6 ${L + 7}C-12 ${L + 20} -12 ${L + 34} -6 ${L + 47}M6 ${L + 7}C12 ${L + 20} 12 ${L + 34} 6 ${L + 47}" stroke="#7D1E17" stroke-opacity=".35" fill="none"/><path d="M-7 ${L + 48}h14l-3 5h-8z" fill="#C9A15A"/><path d="M0 ${L + 53}v8" stroke="${col}" stroke-width="2"/><path d="M-3 ${L + 61}h6l-1 9h-4z" fill="${col}"/>`;
-$('#coverKites').innerHTML = [['ck1', '#A3402B', 0, 170], ['ck2', '#E39A86', -2.2, 230], ['ck3', '#F2A541', -1.4, 120]].map(([c, col, a, L]) => `<svg class="ck ${c}" viewBox="-30 0 60 ${L + 72}"><g class="lan" style="--a:${a}s">${lanternSVG(col, L)}</g></svg>`).join('');
-
 /* ---------- ceremonies ---------- */
 const IST = (d, h, m) => Date.UTC(2027, 1, d, h - 5, m - 30);
 const at = (d, h, m, mins) => ({d, t: `${(h + 11) % 12 + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`, s: IST(d, h, m), e: IST(d, h, m) + mins * 6e4});
@@ -1245,13 +1235,85 @@ onSide(() => {
     if (sp && alpha > 0) { g.save(); g.globalAlpha = alpha; g.translate(X, Y); g.rotate(rot); g.scale(sc, sc); g.drawImage(sp, -w / 2, -hb / 2, w, hb); g.restore(); }
     if (!reduce) { orbit(X, Y, hb * sc, time + j * 1.3, ra, true, e); if (kb > 0) { storm(j, kb, cx, cy, hb); sweep(kb, cy, hb, e); } }
   };
-  const skyP = new Path2D(SKYLINE);
-  const drawSky = (P, dk) => {
+  /* each ceremony has its own scene along the bottom, drawn as one soft silhouette */
+  const SCN = (() => {
+    const f = n => +n.toFixed(1), G = 160;
+    const R = (x, y, w, h) => `M${f(x)} ${f(y)}h${f(w)}v${f(h)}h${f(-w)}Z`;
+    const C = (x, y, r) => `M${f(x - r)} ${f(y)}a${f(r)} ${f(r)} 0 1 1 ${f(2 * r)} 0a${f(r)} ${f(r)} 0 1 1 ${f(-2 * r)} 0Z`;
+    const E = (x, y, rx, ry, deg = 0) => { const t = deg * Math.PI / 180, dx = rx * Math.cos(t), dy = rx * Math.sin(t); return `M${f(x - dx)} ${f(y - dy)}a${f(rx)} ${f(ry)} ${deg} 1 1 ${f(2 * dx)} ${f(2 * dy)}a${f(rx)} ${f(ry)} ${deg} 1 1 ${f(-2 * dx)} ${f(-2 * dy)}Z`; };
+    /* every shape is wound clockwise so overlaps merge into one silhouette */
+    const Pg = pts => { let a = 0; pts.forEach((q, i) => { const r = pts[(i + 1) % pts.length]; a += q[0] * r[1] - r[0] * q[1]; }); if (a < 0) pts = pts.slice().reverse(); return 'M' + pts.map(([x, y]) => `${f(x)} ${f(y)}`).join('L') + 'Z'; };
+    const band = (pts, t) => { const L = [], Q = []; pts.forEach((q, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l * t / 2, ny = dx / l * t / 2; L.push([q[0] + nx, q[1] + ny]); Q.push([q[0] - nx, q[1] - ny]); }); return Pg([...L, ...Q.reverse()]); };
+    const dm = (x, y, w, h) => `M${f(x - w / 2)} ${f(y)}C${f(x - w / 2)} ${f(y - h * .5)} ${f(x - w * .12)} ${f(y - h * .75)} ${f(x)} ${f(y - h)}C${f(x + w * .12)} ${f(y - h * .75)} ${f(x + w / 2)} ${f(y - h * .5)} ${f(x + w / 2)} ${f(y)}Z` + R(x - .7, y - h - 5, 1.4, 5);
+    const scal = (x, w, y, r) => { let d = ''; for (let a = x; a < x + w - 1; a += 2 * r) d += `M${f(a + 2 * r)} ${f(y)}a${r} ${r} 0 0 1 ${f(-2 * r)} 0Z`; return d; };
+    const flame = (x, y, w, h) => `M${f(x)} ${f(y - h)}C${f(x + w * .2)} ${f(y - h * .55)} ${f(x + w)} ${f(y - h * .35)} ${f(x + w * .55)} ${f(y)}Q${f(x)} ${f(y + h * .18)} ${f(x - w * .55)} ${f(y)}C${f(x - w)} ${f(y - h * .35)} ${f(x - w * .2)} ${f(y - h * .55)} ${f(x)} ${f(y - h)}Z`;
+    const ground = () => R(0, 154, 1200, 6);
+    const hills = (x0, x1, h) => { const q = [[x0, G]]; for (let x = x0; x <= x1; x += 10) q.push([x, G - h * Math.pow(Math.sin(Math.PI * (x - x0) / (x1 - x0)), 1.5)]); q.push([x1, G]); return Pg(q); };
+    const merl = (x, w, y) => { let d = ''; for (let a = x; a < x + w - 4; a += 9) d += R(a, y - 4, 5, 4); return d; };
+    const chhatri = (cx, y, k = 1) => R(cx - 10 * k, y - 3 * k, 20 * k, 3 * k) + R(cx - 8 * k, y - 13 * k, 2.4 * k, 10 * k) + R(cx + 5.6 * k, y - 13 * k, 2.4 * k, 10 * k) + R(cx - 10 * k, y - 15 * k, 20 * k, 2.5 * k) + dm(cx, y - 15 * k, 18 * k, 12 * k);
+    const house = (x, w, h, ch = 0) => R(x, G - h, w, h) + merl(x, w, G - h) + (ch ? chhatri(x + w / 2, G - h, ch) : '');
+    const tree = (x, h, r) => R(x - 2.5, G - h, 5, h) + C(x, G - h - r * .3, r) + C(x - r * .75, G - h + r * .2, r * .7) + C(x + r * .75, G - h + r * .2, r * .7);
+    const banana = (x, h) => R(x - 3, G - h, 6, h) + [-160, -125, -55, -20].map(a => { const t = a * Math.PI / 180; return E(x + Math.cos(t) * 15, G - h + Math.sin(t) * 15, 16, 5, a); }).join('');
+    const kalash = (x, y, k = 1) => C(x, y - 9 * k, 9 * k) + R(x - 3.5 * k, y - 21 * k, 7 * k, 5 * k) + R(x - 6 * k, y - 22 * k, 12 * k, 2 * k) + E(x, y - 27 * k, 4 * k, 5 * k) + E(x - 7 * k, y - 24 * k, 6 * k, 2 * k, -25) + E(x + 7 * k, y - 24 * k, 6 * k, 2 * k, 25);
+    const gate = (x, w, h) => { let d = R(x, G - h, 9, h) + R(x + w - 9, G - h, 9, h) + R(x - 5, G - h - 9, w + 10, 9) + dm(x + w / 2, G - h - 9, w * .45, 22) + chhatri(x + 4.5, G - h - 9, .6) + chhatri(x + w - 4.5, G - h - 9, .6); for (let a = x + 12; a < x + w - 14; a += 9) d += Pg([[a, G - h], [a + 7, G - h], [a + 3.5, G - h + 9]]); return d; };
+    const temple = (x, h) => R(x - 34, G - 26, 68, 26) + R(x - 40, G - 30, 80, 5) + `M${x - 24} ${G - 30}C${x - 24} ${G - 60} ${x - 10} ${G - h + 14} ${x} ${G - h}C${x + 10} ${G - h + 14} ${x + 24} ${G - 60} ${x + 24} ${G - 30}Z` + R(x - .8, G - h - 18, 1.6, 18) + Pg([[x + .8, G - h - 18], [x + 16, G - h - 13], [x + .8, G - h - 8]]) + dm(x - 30, G - 30, 14, 12) + dm(x + 30, G - 30, 14, 12);
+    const havan = (x, k = 1) => R(x - 26 * k, G - 8 * k, 52 * k, 8 * k) + R(x - 19 * k, G - 16 * k, 38 * k, 8 * k) + R(x - 12 * k, G - 22 * k, 24 * k, 6 * k) + flame(x, G - 22 * k, 9 * k, 30 * k) + flame(x - 9 * k, G - 22 * k, 6 * k, 18 * k) + flame(x + 9 * k, G - 22 * k, 6 * k, 18 * k);
+    const tent = (x, w, h) => R(x + 2, G - h, 4, h) + R(x + w - 6, G - h, 4, h) + R(x + w / 2 - 2, G - h, 4, h) + Pg([[x - 6, G - h], [x + w * .25, G - h - 20], [x + w * .75, G - h - 20], [x + w + 6, G - h]]) + R(x - 6, G - h, w + 12, 7) + scal(x - 6, w + 12, G - h + 7, 4) + R(x + w / 2 - .7, G - h - 32, 1.4, 12) + Pg([[x + w / 2 + .7, G - h - 32], [x + w / 2 + 12, G - h - 28], [x + w / 2 + .7, G - h - 24]]);
+    const lights = (x0, x1, y, sag, n) => { const q = []; for (let k = 0; k <= 24; k++) { const t = k / 24; q.push([x0 + (x1 - x0) * t, y + sag * 4 * t * (1 - t)]); } let d = band(q, 1); for (let k = 1; k < n; k++) { const t = k / n; d += C(x0 + (x1 - x0) * t, y + sag * 4 * t * (1 - t) + 3, 2.6); } return d; };
+    const lamp = (x, h) => R(x - 1.5, G - h, 3, h) + R(x - 5, G - 4, 10, 4) + R(x - 6, G - h - 2, 12, 2) + Pg([[x - 5, G - h - 2], [x + 5, G - h - 2], [x + 3, G - h - 14], [x - 3, G - h - 14]]) + dm(x, G - h - 14, 8, 5);
+    /* a person: 0 standing, 1 dancing with arms up, 2 a thali on the head, 3 playing a dhol */
+    const person = (x, k = 1, pose = 0, y = G) => { let d = C(x, y - 35 * k, 5 * k) + Pg([[x - 5 * k, y - 30 * k], [x + 5 * k, y - 30 * k], [x + 10 * k, y], [x - 10 * k, y]]);
+      if (pose === 1) d += band([[x - 4 * k, y - 27 * k], [x - 11 * k, y - 38 * k], [x - 13 * k, y - 47 * k]], 3 * k) + band([[x + 4 * k, y - 27 * k], [x + 11 * k, y - 38 * k], [x + 13 * k, y - 47 * k]], 3 * k);
+      if (pose === 2) d += band([[x - 4 * k, y - 28 * k], [x - 8 * k, y - 36 * k], [x - 7 * k, y - 42 * k]], 2.6 * k) + R(x - 10 * k, y - 44 * k, 20 * k, 2.5 * k) + dm(x, y - 44 * k, 12 * k, 7 * k);
+      if (pose === 3) d += E(x + 9 * k, y - 18 * k, 9 * k, 6 * k) + band([[x + 4 * k, y - 26 * k], [x + 16 * k, y - 30 * k], [x + 22 * k, y - 26 * k]], 2.2 * k);
+      return d; };
+    const pot = (x, k = 1) => Pg([[x - 8 * k, G - 14 * k], [x + 8 * k, G - 14 * k], [x + 6 * k, G], [x - 6 * k, G]]) + C(x, G - 22 * k, 9 * k) + C(x - 6 * k, G - 17 * k, 6 * k) + C(x + 6 * k, G - 17 * k, 6 * k);
+    const matka = (x, y, k = 1) => E(x, y - 8 * k, 9 * k, 8 * k) + R(x - 4 * k, y - 19 * k, 8 * k, 4 * k) + R(x - 5.5 * k, y - 20 * k, 11 * k, 2 * k);
+    const swing = (x, h) => tree(x, h, 30) + band([[x, G - h + 8], [x + 34, G - h + 4], [x + 62, G - h + 6]], 4) + R(x + 36, G - h + 6, 1.4, h - 36) + R(x + 54, G - h + 6, 1.4, h - 36) + R(x + 32, G - 31, 28, 3.5);
+    const chowki = (x, w) => R(x, G - 14, w, 4) + R(x + 4, G - 10, 4, 10) + R(x + w - 8, G - 10, 4, 10);
+    const arch = (cx, r, t) => `M${f(cx - r)} ${G}A${r} ${r} 0 0 1 ${f(cx + r)} ${G}L${f(cx + r - t)} ${G}A${f(r - t)} ${f(r - t)} 0 0 0 ${f(cx - r + t)} ${G}Z` + Array.from({length: 13}, (_, k) => { const a = Math.PI * (1 + k / 12); return C(cx + Math.cos(a) * (r - t / 2), G + Math.sin(a) * (r - t / 2), t * .75); }).join('');
+    const stage = (x, w, h) => R(x, G - 18, w, 18) + R(x + 4, G - h, 6, h - 18) + R(x + w - 10, G - h, 6, h - 18) + R(x, G - h - 6, w, 6) + R(x - 26, G - 56, 20, 56) + R(x + w + 6, G - 56, 20, 56) + R(x - 24, G - 70, 16, 14) + R(x + w + 8, G - 70, 16, 14) + lights(x + 10, x + w - 10, G - h, 14, 9);
+    const palace = (x, w, h) => R(x, G - h, w, h) + merl(x, w, G - h) + R(x + w * .3, G - h - 24, w * .4, 24) + dm(x + w / 2, G - h - 24, w * .28, 34) + chhatri(x + w * .12, G - h, .8) + chhatri(x + w * .88, G - h, .8) + R(x - 10, G - h - 30, 10, h + 30) + dm(x - 5, G - h - 30, 12, 12) + R(x + w, G - h - 30, 10, h + 30) + dm(x + w + 5, G - h - 30, 12, 12);
+    const mandap = (x, w, h) => R(x - 8, G - 10, w + 16, 10) + R(x, G - h, 7, h) + R(x + w - 7, G - h, 7, h) + R(x + w * .25, G - h + 8, 4, h - 8) + R(x + w * .75 - 4, G - h + 8, 4, h - 8) + R(x - 6, G - h - 8, w + 12, 8) + scal(x, w, G - h, 5) + Pg([[x - 4, G - h - 8], [x + w / 2, G - h - 44], [x + w + 4, G - h - 8]]) + kalash(x + w / 2, G - h - 40, .7) + havan(x + w / 2, .6);
+    /* a ghodi with the groom up in his safa and kalgi, a chhatri held over him from behind */
+    const horse = (x, k = 1, fl = 1) => {
+      const t = (px, py) => [x + fl * k * px, G + k * py], tb = (pts, w) => band(pts.map(([a, b]) => t(a, b)), w * k), tp = pts => Pg(pts.map(([a, b]) => t(a, b)));
+      const [bx, by] = t(48, -44);
+      let d = E(bx, by, 30 * k, 14 * k) + tp([[66, -52], [74, -80], [86, -78], [82, -50], [70, -38]]) + tp([[74, -80], [80, -88], [88, -86], [102, -66], [98, -60], [92, -62], [84, -74]]) + tp([[79, -86], [80, -96], [85, -87]]);
+      d += tb([[70, -36], [72, -18], [70, 0]], 4.5) + tb([[78, -40], [82, -20], [84, 0]], 4.5) + tb([[26, -38], [22, -18], [24, 0]], 5) + tb([[34, -38], [34, -18], [30, 0]], 5) + tb([[19, -48], [10, -40], [8, -20]], 5);
+      d += tp([[34, -52], [62, -52], [60, -24], [36, -24]]);
+      const [hx, hy] = t(49, -90), [ux, uy] = t(36, -126);
+      d += tp([[42, -56], [56, -56], [54, -82], [44, -82]]) + C(hx, hy, 6 * k) + E(hx, hy - 6 * k, 7 * k, 4 * k) + tb([[51, -99], [55, -110]], 2) + tb([[49, -60], [56, -48], [54, -36]], 4);
+      d += person(t(-12, 0)[0], 1.15 * k) + tb([[-6, -34], [36, -124]], 1.8) + dm(ux, uy, 52 * k, 16 * k) + scal(ux - 26 * k, 52 * k, uy, 4 * k);
+      return d;
+    };
+    const S = {
+      'Pila Chawal': hills(0, 300, 60) + house(20, 120, 66, 1) + house(150, 70, 48) + tree(262, 56, 24) + house(320, 110, 60) + kalash(540, G, 1.1) + gate(570, 120, 72) + person(612, 1, 2) + person(648, 1, 2) + kalash(712, G, 1.1) + house(760, 120, 80, 1) + house(900, 70, 50) + tree(1000, 60, 28) + house(1050, 150, 70, 1),
+      'Baan': house(0, 110, 70, 1) + house(120, 80, 50) + banana(300, 70) + house(380, 130, 80, 1) + banana(560, 82) + chowki(600, 84) + kalash(642, G - 14, 1.2) + banana(726, 82) + house(800, 120, 62, 1) + tree(960, 58, 26) + house(1010, 190, 76, 1),
+      'Janeu Sanskaar': house(0, 110, 56) + tree(170, 70, 32) + temple(320, 116) + person(560, 1) + havan(624, 1.4) + person(690, 1) + house(760, 120, 66, 1) + tree(940, 64, 28) + house(1000, 200, 60, 1),
+      'Lagan Dastur': tree(60, 70, 30) + tree(140, 56, 24) + tent(220, 180, 52) + lamp(470, 70) + tent(520, 220, 64) + lamp(790, 70) + tent(860, 170, 52) + tree(1100, 70, 30) + tree(1170, 56, 24) + lights(450, 820, 46, 16, 14),
+      'Sangeet': tree(60, 64, 28) + lights(0, 300, 40, 20, 12) + lamp(380, 70) + stage(480, 240, 96) + person(545, 1, 1, G - 18) + person(585, .95, 1, G - 18) + person(625, 1, 1, G - 18) + person(665, .95, 1, G - 18) + lamp(860, 70) + lights(780, 1200, 40, 22, 14) + tree(1120, 60, 26),
+      'Engagement': tree(80, 70, 32) + lights(0, 360, 34, 18, 12) + lamp(300, 80) + pot(470, 1.1) + arch(600, 72, 9) + person(584, 1) + person(616, 1) + pot(730, 1.1) + lamp(900, 80) + lights(840, 1200, 34, 18, 12) + tree(1120, 70, 32),
+      'Haldi': house(0, 120, 70, 1) + banana(170, 74) + house(220, 110, 56) + matka(470, G, 1.1) + matka(494, G, 1.1) + matka(482, G - 21, 1) + banana(560, 82) + chowki(600, 84) + person(642, 1, 0, G - 14) + banana(726, 82) + matka(800, G, 1) + house(860, 130, 76, 1) + house(1000, 200, 60),
+      'Mehndi': house(0, 140, 64, 1) + pot(170, 1) + house(210, 100, 52) + swing(440, 78) + pot(580, 1.1) + pot(612, .9) + person(650, 1, 0) + tree(760, 66, 30) + house(840, 110, 72, 1) + house(960, 90, 50) + pot(1070, 1) + house(1100, 100, 66),
+      'Bindori': house(0, 120, 66, 1) + lights(0, 300, 30, 16, 12) + lamp(320, 74) + person(370, 1, 1) + person(410, 1, 0) + horse(470, 1.05, 1) + person(600, 1, 3) + person(650, 1, 1) + lamp(700, 74) + lamp(760, 74) + house(880, 140, 76, 1) + lights(860, 1200, 30, 16, 12) + house(1030, 170, 60, 1),
+      'Mayra': tree(60, 60, 26) + tent(120, 200, 52) + person(440, 1, 2) + person(478, 1, 2) + person(516, 1, 2) + gate(560, 120, 72) + person(620, 1) + person(650, 1) + tent(820, 200, 52) + tree(1100, 64, 28),
+      'Nikasi': house(0, 120, 70, 1) + house(130, 90, 50) + tree(280, 60, 26) + horse(480, 1.15, 1) + person(640, 1, 1) + person(680, 1, 3) + house(760, 130, 80, 1) + house(910, 80, 54) + house(1010, 190, 72, 1),
+      'Baraat': tree(60, 60, 26) + house(100, 120, 50) + person(270, 1, 3) + person(310, 1, 1) + person(350, 1, 1) + person(390, 1, 3) + horse(450, 1.1, 1) + lamp(630, 70) + palace(690, 300, 66) + tree(1100, 60, 26),
+      'Varmala & Phere': palace(40, 240, 62) + lamp(320, 80) + lights(300, 520, 30, 16, 9) + mandap(540, 160, 74) + lights(720, 920, 30, 16, 9) + lamp(900, 80) + palace(940, 220, 62)
+    };
+    Object.keys(S).forEach(k => S[k] += ground());
+    return S;
+  })();
+  const skyPs = {};
+  const skyPath = e => skyPs[e.n] || (skyPs[e.n] = new Path2D(SCN[e.n] || SKYLINE));
+  const drawSky = (P, dk, e, a) => {
+    if (a <= .01) return;
     const sc = mob ? H * .15 / 160 : Math.max(W * 1.06 / 1200, H * .2 / 160), wpx = 1200 * sc;
-    const ox = mob ? W / 2 - 700 * sc : (W - wpx) / 2 + W * .02 - (P / (N + 1)) * W * .04;
+    const ox = mob ? W / 2 - 700 * sc : (W - wpx) / 2 + W * .02 - (P / (N + 1)) * W * .04, sp = skyPath(e);
     g.save(); g.translate(ox, H - 160 * sc); g.scale(sc, sc);
-    if (dk < 1) { g.fillStyle = `rgba(110,36,20,${(.085 * (1 - dk)).toFixed(3)})`; g.fill(skyP); }
-    if (dk > 0) { g.fillStyle = `rgba(255,236,220,${(.07 * dk).toFixed(3)})`; g.fill(skyP); }
+    if (dk < 1) { g.fillStyle = `rgba(110,36,20,${(.095 * (1 - dk) * a).toFixed(3)})`; g.fill(sp); }
+    if (dk > 0) { g.fillStyle = `rgba(255,236,220,${(.08 * dk * a).toFixed(3)})`; g.fill(sp); }
     g.restore();
   };
   /* each ceremony gets its own little things floating in the sky, in its own colours */
@@ -1367,7 +1429,7 @@ onSide(() => {
     if (i !== lastI) { lastI = i; scNum.textContent = String(i + 1).padStart(2, '0'); scName.textContent = EV[i].n; }
     g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H);
     const dk = P >= N ? 0 : (EV[i].dark ? 1 : 0) + ((i < N - 1 && EV[i + 1].dark ? 1 : 0) - (EV[i].dark ? 1 : 0)) * sstep(.74, 1, t);
-    drawSky(P, dk); { const mt = reduce ? 0 : time, mf = P >= N ? 0 : i < N - 1 ? sstep(.74, 1, t) : 0; drawMotifs(mt, EV[i], dk, 1 - mf); if (mf > 0) drawMotifs(mt, EV[i + 1], dk, mf); }
+    { const mt = reduce ? 0 : time, mf = P >= N ? 0 : i < N - 1 ? sstep(.74, 1, t) : 0; drawSky(P, dk, EV[i], 1 - mf); if (mf > 0) drawSky(P, dk, EV[i + 1], mf); drawMotifs(mt, EV[i], dk, 1 - mf); if (mf > 0) drawMotifs(mt, EV[i + 1], dk, mf); }
     if (i > 0) drawScene(i - 1, P, time, G);
     drawScene(i, P, time, G); if (i + 1 < N) drawScene(i + 1, P, time, G);
     /* finale, step one: the six bouquets rise into a row */
